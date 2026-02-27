@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    position:relative;
+    transition:all 1s ease;
+}
+
+/* When open, show floral background */
+body.open {
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+
+/* Envelope Image */
+.envelope-container{
+    position:relative;
+    text-align:center;
+    z-index:1;
+}
+
+.envelope-img{
+    width:500px;
+    transition:0.6s ease;
+}
+
+/* Heart Click Area */
+.heart-click{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:120px;
+    height:120px;
+    cursor:pointer;
+}
+
+/* Letter Container */
+.letter{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, 100%);
+    opacity:0;
+    transition:0.8s ease;
+    padding:30px;
+    background:white;
+    border:6px solid #b497f2;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(108,70,170,0.3);
+    width:90%;
+    max-width:950px;
+    text-align:center;
+}
+/* Text Styling */
+.letter h1{
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    color:#b497f2;
+    margin-bottom:20px;
+}
+.letter p{
+    font-size:20px;
+    line-height:1.8;
+    color:#203a43;
+    margin:0 auto 25px auto;
+    max-width:800px;
+}
+
+/* Button */
+.letter button{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    border-radius:25px;
+    background:#ffd369;
+    color:#203a43;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:500;
+}
+
+.letter img.couple{
+    width:250px;   
+    height:auto;
+    margin-top:25px;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+}
+.open .envelope-img{
+    transform:scale(0.8) translateY(120px);
+    opacity:0.4;
+}
+.open .letter{
+    transform:translate(-50%,-50%);
+    opacity:1;
+}
+
+@media (max-width: 600px) {
+    .envelope-img{
+        width:300px;
+    }
+    .letter{
+        padding:15px;
+        width:95%;
+        max-width:95%;
+    }
+    .letter h1{
+        font-size:32px;
+    }
+    .letter p{
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope-container" id="inviteBox">
+    <img src="envelope.png" class="envelope-img" alt="Envelope">
+    <div class="heart-click" onclick="openInvite()"></div>
+    <div class="letter">
+        <div class="name" style="font-size:24px; margin-bottom:12px; color:#203a43; font-weight:600;">To My Dear Husband,</div>
+        <h1>Ramadan Mubarak 🌙</h1>
+        <p>
+            This Ramadan, we are apart at iftar time but my duas reach you before the azan does. 💜<br><br>
+            One day, we will sit together,
+            make dua together
+            and break our fast side by side. 🧡
+        </p>
+        <img src="couple.png" class="couple" alt="Couple Illustration">
+    </div>
+</div>
+
+<script>
+function openInvite(){
+    document.body.classList.add("open");
+    document.getElementById("inviteBox").classList.add("open");
+}
+
+</script>
+
+</body>
+</html>
